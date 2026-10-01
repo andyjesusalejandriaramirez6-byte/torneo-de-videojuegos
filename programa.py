@@ -144,9 +144,181 @@ def listar_jug(jugadores):
     print("-------------------------------------------------------------")
 
 
+def registrar_equipo(equipos, jugadores):
+
+    if len(jugadores) == 0:
+        print("\nPrimero debe registrar un jugador.")
+        return
+
+    while True:
+        cod_equipo = input("Código: ").strip()
+
+        if len(cod_equipo) == 0:
+            print("Código vacío.")
+            continue
+
+        if cod_equipo in equipos:
+            print("Código repetido.")
+            continue
+
+        break
+
+    while True:
+        nombre = input("Nombre: ").strip()
+
+        if len(nombre) == 0:
+            print("Nombre vacío.")
+            continue
+
+        break
+
+    while True:
+        id_capitan = input("ID del capitán: ").strip()
+
+        if len(id_capitan) == 0:
+            print("ID vacío.")
+            continue
+
+        if id_capitan.isdigit() == False:
+            print("Solo números.")
+            continue
+
+        if id_capitan not in jugadores:
+            print("Jugador no existe.")
+            continue
+
+        break
+
+    jugadores_equipo = []
+    jugadores_equipo.append(id_capitan)
+
+    equipos[cod_equipo] = {
+        "nombre": nombre,
+        "capitan": id_capitan,
+        "jugadores": jugadores_equipo
+    }
+
+    print("\nEquipo registrado.")
+
+
+def agregar_jugador(equipos, jugadores):
+
+    if len(equipos) == 0:
+        print("\nNo hay equipos.")
+        return
+
+    while True:
+        cod_equipo = input("Código del equipo: ").strip()
+
+        if len(cod_equipo) == 0:
+            print("Código vacío.")
+            continue
+
+        if cod_equipo not in equipos:
+            print("Equipo no existe.")
+            continue
+
+        break
+
+    while True:
+        id_jugador = input("ID del jugador: ").strip()
+
+        if len(id_jugador) == 0:
+            print("ID vacío.")
+            continue
+
+        if id_jugador.isdigit() == False:
+            print("Solo números.")
+            continue
+
+        if id_jugador not in jugadores:
+            print("Jugador no existe.")
+            continue
+
+        repetido = False
+
+        for id_miembro in equipos[cod_equipo]["jugadores"]:
+            if id_miembro == id_jugador:
+                repetido = True
+
+        if repetido == True:
+            print("Jugador repetido.")
+            continue
+
+        break
+
+    equipos[cod_equipo]["jugadores"].append(id_jugador)
+
+    print("\nJugador agregado.")
+
+
+def ver_equipos(equipos, jugadores):
+
+    if len(equipos) == 0:
+        print("\nNo hay equipos.")
+        return
+
+    print("\n--- EQUIPOS ---")
+
+    for cod_equipo, equipo in equipos.items():
+
+        print("\nCódigo:", cod_equipo)
+        print("Nombre:", equipo["nombre"])
+        print(
+            "Capitán:",
+            jugadores[equipo["capitan"]]["nickname"]
+        )
+
+        print("Jugadores:")
+
+        for id_miembro in equipo["jugadores"]:
+            print("-", jugadores[id_miembro]["nickname"])
+
+
+def menu_equipos(equipos, jugadores):
+
+    while True:
+
+        print("\n====================================")
+        print("           MENÚ DE EQUIPOS")
+        print("====================================")
+        print("1. Registrar equipo")
+        print("2. Agregar jugador")
+        print("3. Ver equipos")
+        print("4. Volver")
+        print("====================================")
+
+        opcion = input("Seleccione una opción (1-4): ").strip()
+
+        if opcion.isdigit() == False:
+            print("Ingrese una opción numérica.")
+            continue
+
+        opcion = int(opcion)
+
+        if opcion < 1 or opcion > 4:
+            print("Seleccione una opción entre 1 y 4.")
+            continue
+
+        match opcion:
+
+            case 1:
+                registrar_equipo(equipos, jugadores)
+
+            case 2:
+                agregar_jugador(equipos, jugadores)
+
+            case 3:
+                ver_equipos(equipos, jugadores)
+
+            case 4:
+                break
+
+
 # Programa principal
 
 jugadores = {}
+equipos = {}
 
 while True:
 
@@ -185,7 +357,7 @@ while True:
             reg_jugador(jugadores)
 
         case 2:
-            print("\nMódulo de equipos aún no implementado.")
+            menu_equipos(equipos, jugadores)
 
         case 3:
             print("\nMódulo de inscripción aún no implementado.")
